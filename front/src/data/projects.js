@@ -103,4 +103,16 @@ export const PROJECTS = [
     path: 'https://github.com/SharkyFlou/slidingBurger',
     rating: 4,
   },
+  {
+    id: 'hexavore',
+    titleKey: 'project_hexavore_title',
+    descriptionKey: 'project_hexavore_desc',
+    altKey: 'project_hexavore_img_alt',
+    slides: buildSlides('hexavore', 4, 'project_hexavore_img_alt'),
+    timeWaitMore: 1600,
+    date: 2026,
+    languages: [LANGUAGES.kotlin, LANGUAGES.jetpackCompose],
+    path: 'https://github.com/hexavore-app/hexavore',
+    rating: 5,
+  },
 ];

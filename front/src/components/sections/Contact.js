@@ -9,9 +9,9 @@ const CONTACT_LINKS = [
         label: 'in/charlyflu/',
     },
     {
-        href: 'mailto:charly.flu.67.150@gmail.com',
+        href: 'mailto:contact@hexavore.app',
         icon: 'fa-solid fa-envelope',
-        label: 'charly.flu.67.150@gmail.com',
+        label: 'contact@hexavore.app',
     },
     {
         href: 'https://github.com/SharkyFlou',

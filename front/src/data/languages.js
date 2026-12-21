@@ -17,4 +17,6 @@ export const LANGUAGES = {
   automatic1111: { name: 'automatic-1111', link: 'https://github.com/AUTOMATIC1111/stable-diffusion-webui' },
   css: { name: 'CSS', link: 'https://developer.mozilla.org/fr/docs/Web/CSS' },
   html: { name: 'HTML', link: 'https://developer.mozilla.org/fr/docs/Web/HTML' },
+  kotlin: { name: 'Kotlin', link: 'https://kotlinlang.org' },
+  jetpackCompose: { name: 'Jetpack Compose', link: 'https://developer.android.com/jetpack/compose' },
 };
