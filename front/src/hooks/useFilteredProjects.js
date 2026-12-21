@@ -7,12 +7,24 @@ export const PROJECT_FILTERS = {
   RECENT: 'recent',
 };
 
+const byDateDesc = (a, b) => b.date - a.date;
+
+// Pour BEST, à note égale le plus récent passe devant.
 const COMPARATORS = {
-  [PROJECT_FILTERS.BEST]: (a, b) => b.rating - a.rating,
-  [PROJECT_FILTERS.RECENT]: (a, b) => b.date - a.date,
+  [PROJECT_FILTERS.ALL]: byDateDesc,
+  [PROJECT_FILTERS.BEST]: (a, b) => b.rating - a.rating || byDateDesc(a, b),
+  [PROJECT_FILTERS.RECENT]: byDateDesc,
 };
 
 const TOP_N = 5;
+
+export const PROJECTS_PER_PAGE = 5;
+
+export const getPageCount = (projects) =>
+  Math.max(1, Math.ceil(projects.length / PROJECTS_PER_PAGE));
+
+export const getPage = (projects, page) =>
+  projects.slice(page * PROJECTS_PER_PAGE, (page + 1) * PROJECTS_PER_PAGE);
 
 export function useFilteredProjects(activeFilter, t) {
   const translatedProjects = useMemo(
@@ -28,10 +40,7 @@ export function useFilteredProjects(activeFilter, t) {
   );
 
   return useMemo(() => {
-    if (activeFilter === PROJECT_FILTERS.ALL) {
-      return translatedProjects;
-    }
-    const comparator = COMPARATORS[activeFilter];
-    return [...translatedProjects].sort(comparator).slice(0, TOP_N);
+    const sorted = [...translatedProjects].sort(COMPARATORS[activeFilter]);
+    return activeFilter === PROJECT_FILTERS.ALL ? sorted : sorted.slice(0, TOP_N);
   }, [translatedProjects, activeFilter]);
 }

@@ -144,6 +144,19 @@ body.dark .projects_item_container {
     transition: all 0.3s ease-in-out;
 }
 
+.projects_pagination{
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: center;
+    margin: 1rem 0 2rem;
+}
+
+.projects_pagination .btn_prj:disabled{
+    opacity: 0.4;
+    cursor: default;
+}
+
 .language_item_link:hover{
     color : var(--dark-cyan-color);
     transition: all 0.3s ease-in-out;

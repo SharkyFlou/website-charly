@@ -1,26 +1,16 @@
 import ProjectItem from './ProjectItem';
-import { PROJECT_FILTERS } from '../../hooks/useFilteredProjects';
 
-const LAYOUTS = {
-  [PROJECT_FILTERS.ALL]: [
-    { start: 0, end: 2 },
-    { start: 2, end: 5 },
-    { start: 5, end: 7 },
-  ],
-  default: [
-    { start: 0, end: 2 },
-    { start: 2, end: 5 },
-  ],
-};
+// Une page compte au plus 5 projets : une ligne de 2, puis une ligne de 3.
+// Une ligne vide n'est pas rendue, sinon sa marge laisserait un vide.
+const splitRows = (projects) =>
+  [projects.slice(0, 2), projects.slice(2, 5), projects.slice(5)].filter((row) => row.length > 0);
 
-function ProjectsList({ projects, activeFilter }) {
-  const layout = LAYOUTS[activeFilter] ?? LAYOUTS.default;
-
+function ProjectsList({ projects }) {
   return (
     <>
-      {layout.map((row, idx) => (
+      {splitRows(projects).map((row, idx) => (
         <ul key={idx} className='projects_items'>
-          {projects.slice(row.start, row.end).map((project) => (
+          {row.map((project) => (
             <ProjectItem key={project.id} project={project} />
           ))}
         </ul>
