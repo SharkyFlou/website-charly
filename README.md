@@ -2,49 +2,22 @@
 
 Site personnel pour me présenter, mes projets, mes compétences et mon parcours.
 
-> Disponible en ligne sur [www.charlyflu.fr](https://www.charlyflu.fr) !
+> Disponible en ligne sur [charlyflu.fr](https://charlyflu.fr) !
 
 ## Stack technique
 
-- **React 18** + **TypeScript**
+- **React 19** + **TypeScript** (mode strict)
 - **Vite** comme bundler et serveur de développement
 - **React Router** pour la navigation
 - **react-i18next** pour l'internationalisation (FR / EN)
-- **React Spring** pour les animations et l'effet de parallaxe
 - **Vitest** + **Testing Library** pour les tests
 - **ESLint** + **Prettier** + **Husky** + **lint-staged** pour la qualité de code
 
-## Prérequis
-
-- **Node.js** >= 18
-- **npm** >= 9
-
-## Installation
-
-```bash
-cd front
-npm install
-```
-
-## Scripts disponibles
-
-Tous les scripts sont à lancer depuis le dossier `front/`.
-
-| Commande | Description |
-| --- | --- |
-| `npm run dev` | Démarre le serveur de développement Vite (hot reload) |
-| `npm start` | Alias de `npm run dev` |
-| `npm run build` | Vérifie les types TypeScript puis génère le build de production dans `dist/` |
-| `npm run preview` | Sert localement le build de production |
-| `npm run lint` | Lance ESLint (échoue à la moindre warning) |
-| `npm run lint:fix` | Corrige automatiquement les erreurs ESLint réparables |
-| `npm run format` | Formate le code avec Prettier |
-| `npm run format:check` | Vérifie le formatage sans modifier les fichiers |
-| `npm run test` | Lance la suite de tests Vitest une fois |
-| `npm run test:watch` | Lance Vitest en mode watch |
-| `npm run deploy` | Build et déploie sur GitHub Pages via `gh-pages` |
+Les animations sont en CSS, sans bibliothèque, et respectent le réglage « réduire les animations ».
 
 ## Démarrage rapide
+
+Il faut **Node.js 24** ou plus récent.
 
 ```bash
 cd front
@@ -52,86 +25,89 @@ npm install
 npm run dev
 ```
 
-Le site est ensuite accessible sur [http://localhost:5173](http://localhost:5173).
+Le site s'ouvre sur [http://localhost:3000](http://localhost:3000).
+
+## Scripts disponibles
+
+Tous les scripts sont à lancer depuis le dossier `front/`.
+
+| Commande                | Description                                                |
+| ----------------------- | ---------------------------------------------------------- |
+| `npm run dev`           | Démarre le serveur de développement                        |
+| `npm run build`         | Vérifie les types, puis génère le site dans `dist/`        |
+| `npm run preview`       | Sert localement le site généré                             |
+| `npm run typecheck`     | Vérifie les types TypeScript                               |
+| `npm run lint`          | Lance ESLint (échoue au moindre avertissement)             |
+| `npm run lint:fix`      | Corrige ce qu'ESLint sait corriger seul                    |
+| `npm run format`        | Formate le code avec Prettier                              |
+| `npm run format:check`  | Vérifie le formatage sans rien modifier                    |
+| `npm test`              | Lance les tests une fois                                   |
+| `npm run test:watch`    | Relance les tests à chaque modification                    |
+| `npm run test:coverage` | Lance les tests et échoue si la couverture passe sous 90 % |
+
+`npm install` active aussi le hook de pre-commit, qui corrige et formate les fichiers modifiés.
 
 ## Structure du projet
 
 ```
 front/
-├── index.html              # Point d'entrée HTML (inclut le tag Google Analytics + décodeur SPA)
-├── public/
-│   ├── 404.html            # Trick GitHub Pages SPA (redirige toutes les routes inconnues vers index.html)
-│   └── ...                 # Autres assets statiques servis tels quels
-├── src/
-│   ├── main.tsx            # Bootstrap React
-│   ├── App.js              # Composant racine et déclaration des routes
-│   ├── pages/
-│   │   ├── HomePage.jsx    # Page principale (Hero, Projects, Career, Skills, Contact)
-│   │   └── HiddenGames/    # Hub des jeux cachés + route dynamique /hidden-games/:gameId
-│   ├── games/              # Registry des jeux + composants jeu par jeu
-│   ├── components/
-│   │   ├── layout/         # Navbar, Footer
-│   │   ├── sections/       # HeroSection, Projects, Skills, Career, Contact
-│   │   ├── ui/             # Composants réutilisables (Tabs, Slider, Toggle...)
-│   │   └── effects/        # Animations (Rain...)
-│   ├── data/               # Données statiques (projets, compétences, parcours, langues)
-│   ├── hooks/              # Hooks React personnalisés
-│   ├── i18n/               # Configuration i18next
-│   ├── locales/            # Fichiers de traduction FR / EN
-│   ├── styles/             # Styles globaux
-│   └── utils/              # Fonctions utilitaires
-└── vite.config.ts          # Configuration Vite
+├── index.html           # Page HTML : titre, description, aperçu de partage
+├── vite.config.ts       # Build, tests et politique de sécurité (CSP)
+├── public/              # Fichiers servis tels quels (images, 404.html, sitemap...)
+└── src/
+    ├── main.tsx         # Point d'entrée
+    ├── App.tsx          # Routes
+    ├── pages/           # Accueil, jeux, confidentialité, page introuvable
+    ├── games/           # Liste des jeux et cadre qui les affiche
+    ├── components/
+    │   ├── layout/      # Barre de navigation, pied de page, bandeau de consentement
+    │   ├── sections/    # Sections de l'accueil
+    │   ├── ui/          # Composants réutilisables (onglets, diaporama...)
+    │   └── effects/     # Pluie de saison
+    ├── data/            # Projets, compétences, parcours
+    ├── hooks/           # Hooks React (thème, langue, consentement...)
+    ├── i18n/            # Choix de la langue
+    ├── locales/         # Textes FR / EN
+    ├── styles/          # Styles globaux et couleurs
+    └── utils/           # Fonctions utilitaires
 ```
-
-## Hidden Games
-
-Un petit bouton discret en pied de page mène vers `/hidden-games`, un hub qui liste les
-mini-jeux cachés du site. Pour ajouter un nouveau jeu :
-
-1. Créer un dossier `front/src/games/MonJeu/` avec son composant React.
-2. Ajouter une entrée dans [front/src/games/games.js](front/src/games/games.js) :
-   ```js
-   { id: 'mon-jeu', titleKey: '...', descriptionKey: '...', component: MonJeu, available: true }
-   ```
-3. Ajouter les clés de traduction associées dans les deux fichiers de `locales/`.
-
-La route `/hidden-games/:gameId` est dynamique et récupère le bon composant depuis le registry.
-
-## Routing & déploiement GitHub Pages
-
-Le site utilise `BrowserRouter` (URLs propres comme `/hidden-games`). GitHub Pages, par défaut,
-renvoie une 404 quand on rafraîchit une sous-route — il cherche un fichier qui n'existe pas.
-
-Pour contourner ce problème, on utilise le pattern [spa-github-pages](https://github.com/rafgraph/spa-github-pages) :
-
-- [front/public/404.html](front/public/404.html) intercepte les 404 et encode l'URL demandée
-  dans la query string avant de rediriger vers `/`.
-- Un petit script en tête de [front/index.html](front/index.html) décode cette query string et
-  restaure l'URL d'origine via `history.replaceState`, avant que React Router ne démarre.
-
-Aucune configuration côté OVH n'est nécessaire — la redirection de domaine pointe simplement
-vers GitHub Pages, qui gère tout.
-
-## Internationalisation
-
-Les traductions sont gérées via `react-i18next`. Pour ajouter ou modifier des textes, éditez :
-
-- [front/src/locales/fr/translation.json](front/src/locales/fr/translation.json)
-- [front/src/locales/en/translation.json](front/src/locales/en/translation.json)
-
-La langue est détectée automatiquement depuis le navigateur et peut être changée via le sélecteur dans l'interface.
 
 ## Déploiement
 
-Le site est déployé sur GitHub Pages. Pour publier une nouvelle version :
+Chaque arrivée sur `main` met le site en ligne, si le lint, les tests et le build passent. Tout est
+dans [ci.yml](.github/workflows/ci.yml) : le site généré est poussé sur la branche `gh-pages`, que
+GitHub Pages sert sur charlyflu.fr. Pour relancer une mise en ligne sans rien changer, utiliser le
+bouton « Run workflow » de l'onglet Actions.
 
-```bash
-cd front
-npm run deploy
-```
+GitHub Pages ne connaît pas les routes du site et répond par une page 404 à `/privacy`, par exemple.
+[404.html](front/public/404.html) renvoie alors vers l'accueil en gardant le chemin demandé, que
+[spaRedirect.ts](front/src/utils/spaRedirect.ts) restaure avant le démarrage du routeur.
 
-Le script `predeploy` lance automatiquement un `npm run build` avant la publication.
+## Ajouter un projet, une étape ou une compétence
 
-## Analytics
+1. Ajouter l'entrée dans [front/src/data/](front/src/data/).
+2. Ajouter ses textes dans les deux fichiers de [front/src/locales/](front/src/locales/).
+3. Ajouter ses images dans `front/public/images/`, au format WebP (1200 px de large au plus).
 
-Le suivi est assuré par **Google Analytics** (gtag.js, ID `G-5KLJL689VT`), intégré directement dans [front/index.html](front/index.html).
+Les tests signalent une image manquante ou un texte oublié dans une langue. Dans un texte, un lien
+s'écrit `<nom>texte</nom>`, et l'adresse va dans le champ `links` de l'entrée.
+
+## Hidden Games
+
+Un lien discret en pied de page mène vers `/hidden-games`, qui liste les mini-jeux. Chaque jeu vit
+dans son propre dépôt et s'affiche dans une iframe : [RPS](https://github.com/SharkyFlou/RPS) pour
+Rock Paper Scissors War. Pour en ajouter un, il suffit d'une entrée dans
+[games.ts](front/src/games/games.ts) et de ses deux textes.
+
+Le site ouvre le jeu avec `?language=fr&theme=dark`, puis échange deux messages avec lui
+(`postMessage`) :
+
+- site vers jeu : `{ type: 'rps:settings', language, theme }`, quand le visiteur change un réglage ;
+- jeu vers site : `{ type: 'rps:height', height }`, pour que le cadre prenne la bonne hauteur.
+
+## Vie privée
+
+**Google Analytics** n'est chargé qu'après l'accord du visiteur, demandé par un bandeau et modifiable
+depuis le pied de page. Le choix est gardé six mois. Le code est dans
+[useConsent.ts](front/src/hooks/useConsent.ts) et [analytics.ts](front/src/utils/analytics.ts), et
+la page `/privacy` explique le tout aux visiteurs.
