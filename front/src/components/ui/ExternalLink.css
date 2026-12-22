@@ -1,0 +1,24 @@
+/* Garde la couleur du texte voisin : elle reste donc lisible sur tous les fonds du site. */
+.link_about {
+  color: inherit;
+  text-underline-offset: 0.15em;
+  background: linear-gradient(
+      0deg,
+      var(--background-primary-color),
+      var(--background-primary-color)
+    )
+    no-repeat right bottom / 0 100%;
+  transition:
+    background-size 0.35s,
+    color 0.35s ease-in-out;
+}
+
+body.dark .link_about {
+  color: lightblue;
+}
+
+.link_about:where(:hover, :focus-visible) {
+  background-size: 100% 100%;
+  background-position-x: left;
+  color: var(--color-on-primary);
+}

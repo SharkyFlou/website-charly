@@ -1,0 +1,21 @@
+.slide_in_on_scroll {
+  position: relative;
+  z-index: 11;
+  opacity: 0;
+  transform: translateY(80px);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
+}
+
+.slide_in_on_scroll.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide_in_on_scroll {
+    transform: none;
+    transition: none;
+  }
+}

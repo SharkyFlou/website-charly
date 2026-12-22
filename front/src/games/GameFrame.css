@@ -1,0 +1,7 @@
+.game-frame {
+  display: block;
+  width: 100%;
+  /* Hauteur provisoire, jusqu'à ce que le jeu annonce la sienne. */
+  min-height: 25rem;
+  border: none;
+}

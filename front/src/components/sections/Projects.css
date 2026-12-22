@@ -1,196 +1,156 @@
+.bar_projects,
 .projects {
-    padding: 4rem;
-    padding-bottom: 2rem;
-    padding-top: 0;
-    background: var(--background-secondary-color);
+  background-color: var(--background-secondary-color);
 }
 
+.projects {
+  padding: 0 4rem 2rem;
+  color: var(--color-on-secondary);
+}
 
 .projects_container {
-    display: flex;
-    flex-flow: column;
-    align-items: center;
-    max-width: 1120px;
-    width: 90%;
-    margin: 0 auto;
-}
-
-.projects_wrapper {
-    position: relative;
-    margin: 50px 0 45px;
-    width:100%;
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  width: 90%;
+  max-width: 1120px;
+  margin: 0 auto;
 }
 
 .projects_items {
-    margin-bottom: 24px;
+  width: 100%;
+  margin-bottom: 24px;
+  list-style: none;
 }
 
 .projects_item {
-    position: relative;
-    display: flex;
-    margin: 1rem 1rem;
-    border-radius: 10px;
-    z-index: 3;
-    background-color: var(--background-secondary-color) ;
+  position: relative;
+  display: flex;
+  margin: 1rem;
+  border-radius: 10px;
+  background-color: var(--background-secondary-color);
 }
 
 .projects_item_container {
-    display: flex;
-    flex-flow: column;
-    width: 100%;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.17);
-    border-radius: 10px;
-    overflow: hidden;
-    text-decoration: none;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.17);
 }
 
 body.dark .projects_item_container {
-    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
 }
 
 .projects_item_pic-wrap {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
+  position: relative;
 }
 
-.projects h1{
-    padding-top: 0;
-    color: var(--color-on-secondary);
-
+/* En haut : en bas, il recouvrirait les points du diaporama sur les petites cartes. */
+.projects_item_title {
+  position: absolute;
+  top: 0;
+  left: 10px;
+  padding: 6px 8px;
+  background-color: var(--background-primary-color);
+  color: var(--color-on-primary);
+  font-size: 0.85rem;
 }
-
-.projects_item_pic-wrap::after {
-    content: attr(data-category);
-    position: absolute;
-    bottom: 0;
-    margin-left: 10px;
-    padding: 6px 8px;
-    max-width: calc((100%) - 60px);
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--color-on-primary);
-    background-color: var(--background-primary-color);
-    box-sizing: border-box;
-}
-
-.projects_item_img {
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    height: 100%;
-    max-height: 100%;
-    object-fit: cover;
-    transition: all 0.2s linear;
-}
-
 
 .projects_item_info {
-    padding: 20px 30px 30px;
-    display: flex;
-    flex-flow: row wrap;
-    align-content: center;
-    z-index: 3;
+  display: flex;
+  flex-flow: row wrap;
+  gap: 0 1rem;
+  padding: 20px 30px 30px;
+  font-size: 18px;
+  line-height: 1.35;
 }
 
-
-.projects_item_text, .language_item_link{
-    color: var(--color-on-secondary);
-    font-size: 18px;
-    line-height: 24px;
+.projects_item_text {
+  margin-bottom: 0.5rem;
 }
 
-.language_item_link{
-    color : var(--cyan-color);
-    text-decoration: none;
-    transition: all 0.3s ease-in-out;
-    margin-right: 1rem;
+.language_item_link {
+  color: var(--accent-color);
+  text-decoration: none;
 }
 
-.projects_btns{
-    display: flex;
-    flex-flow: row wrap;
-    align-content: center;
-    margin-top: 1rem;
-    justify-content: center;
+.language_item_link:hover {
+  text-decoration: underline;
 }
 
-.btn_prj{
-    font-size: 18px;
-    background-color: transparent;
-    color: var(--color-on-secondary);
-    position: relative;
-    padding: 0.5rem 1rem;
-    border: 2px solid var(--color-on-secondary);
-    border-radius: 5px;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
-    z-index: 3;
-    margin: 0.5rem 1rem;
-    backdrop-filter: blur(5px);
+.projects_btns,
+.projects_pagination {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: center;
 }
 
-.btn_prj.active{
-    background-color: var(--color-on-secondary);
-    color: var(--background-secondary-color);
+.projects_pagination {
+  margin: 1rem 0 2rem;
 }
 
-.btn_prj:hover{
-    transition: all 0.3s ease-in-out;
+.btn_prj {
+  margin: 0.5rem 1rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--color-on-secondary);
+  border-radius: 5px;
+  background-color: transparent;
+  backdrop-filter: blur(5px);
+  color: var(--color-on-secondary);
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
 }
 
-.projects_pagination{
-    display: flex;
-    flex-flow: row wrap;
-    justify-content: center;
-    align-items: center;
-    margin: 1rem 0 2rem;
+.btn_prj.active {
+  background-color: var(--color-on-secondary);
+  color: var(--background-secondary-color);
 }
 
-.projects_pagination .btn_prj:disabled{
-    opacity: 0.4;
-    cursor: default;
+.projects_pagination .btn_prj {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin: 0.5rem;
 }
 
-.language_item_link:hover{
-    color : var(--dark-cyan-color);
-    transition: all 0.3s ease-in-out;
+.projects_pagination .btn_prj:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 
-@media only screen and (min-width: 1200px) {
-    .content_blog_container {
-        width: 84%;
-    }
-}
 @media only screen and (min-width: 1400px) {
-    .projects_items {
-        display: flex;
-        flex-flow: row nowrap;
-    }
+  .projects_items {
+    display: flex;
+    justify-content: center;
+    width: auto;
+  }
 }
-
 
 @media only screen and (max-width: 1024px) {
-    .projects_item {
-        margin-bottom: 2rem;
-    }
-    .projects{
-        padding: 1rem;
-    }
+  .projects {
+    padding: 1rem;
+  }
+
+  .projects_item {
+    margin-bottom: 2rem;
+  }
 }
 
-
-
-.bar_projects{
-    height: 8vw;
+@media only screen and (max-width: 600px) {
+  .projects_container {
     width: 100%;
-    margin: -4vw 0px -4vw 0px;
-    transform: rotate(-4deg) scale(1.2, 1);
-    background-color: var(--background-secondary-color);
-    z-index: 1;
+  }
+
+  .projects_item {
+    margin: 1rem 0 2rem;
+  }
+
+  .projects_item_info {
+    padding: 1rem 1.25rem 1.5rem;
+  }
 }
