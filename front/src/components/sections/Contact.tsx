@@ -4,7 +4,7 @@ import SlideInOnScroll from '../ui/SlideInOnScroll';
 import './Contact.css';
 import Section from './Section';
 
-const EMAIL = 'contact@hexavore.app';
+const EMAIL = 'charly.flu.67.150@gmail.com';
 
 const CONTACT_LINKS = [
   {

@@ -5,7 +5,7 @@ import { useConsent } from '../hooks/useConsent';
 import './Privacy.css';
 
 const SECTIONS: { id: string; links?: Record<string, string> }[] = [
-  { id: 'owner', links: { mail: 'mailto:contact@hexavore.app' } },
+  { id: 'owner', links: { mail: 'mailto:charly.flu.67.150@gmail.com' } },
   {
     id: 'hosting',
     links: {
@@ -20,7 +20,7 @@ const SECTIONS: { id: string; links?: Record<string, string> }[] = [
   { id: 'storage' },
   {
     id: 'rights',
-    links: { mail: 'mailto:contact@hexavore.app', cnil: 'https://www.cnil.fr/fr/plaintes' },
+    links: { mail: 'mailto:charly.flu.67.150@gmail.com', cnil: 'https://www.cnil.fr/fr/plaintes' },
   },
 ];
 
