@@ -1,26 +1,19 @@
-.skills h1 {
-  font-size: 2.5rem;
-  color: var(--color-on-secondary);
-  margin-bottom: 2rem;
-}
+.bar_skills,
 .skills {
-  background: var(--background-secondary-color);
+  background-color: var(--background-secondary-color);
+}
+
+.skills {
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-.skills_container {
-  max-width: 1120px;
   color: var(--color-on-secondary);
-  padding: 2rem;
 }
 
-.bar_skills {
-  height: 8vw;
+.skills_container {
   width: 100%;
-  margin: -4vw 0px -4vw 0px;
-  transform: rotate(-4deg) scale(1.2, 1);
-  background-color: var(--background-secondary-color);
+  max-width: 1184px;
+  padding: 2rem;
 }
 
 @media screen and (min-width: 960px) {
@@ -29,86 +22,77 @@
   }
 }
 
-.skill_img {
-  display: block;
-  width: 100%;
-  max-width: 60%;
-  height: 100%;
-  max-height: 60%;
+.skill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 2rem;
+  font-size: 0.85rem;
+  text-align: center;
 }
 
+/* Un carreau en perspective : au survol, les copies du logo se décollent les unes des autres. */
 .skill .img_container {
-  width: 6rem;
-  height: 6rem;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.17);
-  border-radius: 10px;
-  overflow: hidden;
-  text-decoration: none;
-  margin: 0 2rem;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  transform: rotate(-30deg) skew(25deg) scale(0.8);
-  transition: 0.5s;
-  overflow: visible;
+  width: 6rem;
+  height: 6rem;
+  margin: 0 2rem;
+  border-radius: 10px;
   background-color: var(--background-secondary-color);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.17);
+  transform: rotate(-30deg) skew(25deg) scale(0.8);
 }
 
 body.dark .skill .img_container {
   box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
 }
 
-.skill {
-  color: var(--tertiary-color);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin: 0 2rem;
-  text-align: center;
-  z-index: 3;
-}
-
-.skill .img_container img {
+.skill_img {
   position: absolute;
-  width: 100%;
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
   transition: 0.5s;
 }
 
-.skill .img_container img:nth-child(1) {
-  filter: blur(10px) brightness(0.5); /* Apply a blurry effect */
-  opacity: 0.8; /* Adjust the opacity to your preference */
-  box-shadow: 0 0 4px 2px rgba(0, 0, 0, 0.8); /* Add a thick, blurry shadow */
-  transition: all 0.5s ease-in-out;
-}
-/*
-.skill .img_container:hover img:nth-child(1){
-    filter: brightness(0.5);
-    transition: all 0.5s ease-in-out;
-   
-} */
-
-.skill .img_container:hover img:nth-child(5) {
-  transform: translate(80px, -80px);
-  opacity: 1;
-}
-.skill .img_container:hover img:nth-child(4) {
-  transform: translate(60px, -60px);
+.skill_img:nth-child(1) {
   opacity: 0.8;
+  box-shadow: 0 0 4px 2px rgba(0, 0, 0, 0.8);
+  filter: blur(10px) brightness(0.5);
 }
-.skill .img_container:hover img:nth-child(3) {
-  transform: translate(40px, -40px);
+
+.skill .img_container:hover .skill_img:nth-child(5) {
+  transform: translate(80px, -80px);
+}
+
+.skill .img_container:hover .skill_img:nth-child(4) {
+  opacity: 0.8;
+  transform: translate(60px, -60px);
+}
+
+.skill .img_container:hover .skill_img:nth-child(3) {
   opacity: 0.6;
+  transform: translate(40px, -40px);
 }
-.skill .img_container:hover img:nth-child(2) {
-  transform: translate(20px, -20px);
+
+.skill .img_container:hover .skill_img:nth-child(2) {
   opacity: 0.4;
+  transform: translate(20px, -20px);
 }
 
 @media screen and (max-width: 960px) {
+  .skills_container {
+    padding: 2rem 1rem;
+  }
+
   .skill {
     margin: 0;
   }
+
   .skill .img_container {
     margin: 0 1rem;
   }

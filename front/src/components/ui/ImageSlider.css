@@ -1,78 +1,100 @@
-.image_slider {
+.image_slider_container {
   position: relative;
-  height: 27rem;
-  display: block;
-  background-size: cover;
-  background-position: center;
+  overflow: hidden;
 }
 
 .slides_container {
-  transition: all 0.5s ease-in-out;
   display: flex;
-  flex-flow: row nowrap;
-  align-items: center;
-  align-content: center;
+  transition: transform 0.5s ease-in-out;
 }
 
-.slider_arrow.right_arrow {
-  right: 25px;
+.image_slider {
+  flex: 0 0 100%;
+  height: 27rem;
+}
+
+.image_slider img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slider_arrow,
+.slider_dot,
+.slider_play {
+  display: grid;
+  place-items: center;
+  border: none;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  filter: drop-shadow(0 0 4px rgb(0 0 0 / 80%));
 }
 
 .slider_arrow {
   position: absolute;
-  color: var(--color-on-primary);
-  top: calc(50% - (3rem / 2));
-  text-shadow: 0 0 14px rgb(0 0 0);
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
-  z-index: 100;
-  font-size: 3rem;
-}
-
-.slider_arrow.left_arrow {
-  left: 25px;
+  top: 50%;
+  width: 4rem;
+  height: 4rem;
+  font-size: 2.5rem;
+  transform: translateY(-50%);
+  transition: scale 0.2s ease-in-out;
 }
 
 .slider_arrow:hover {
-  font-size: 3.5rem;
-  text-shadow: 0 0 16px 10px rgb(0 0 0 0.5);
-  top: calc(50% - (3.5rem / 2));
-  transition: all 0.2s ease-in-out;
+  scale: 1.15;
+}
+
+.left_arrow {
+  left: 0.75rem;
+}
+
+.right_arrow {
+  right: 0.75rem;
 }
 
 .slider_dots {
   position: absolute;
-  bottom: 15px;
+  bottom: 8px;
   left: 50%;
-  transform: translateX(-50%);
   display: flex;
-  flex-flow: row nowrap;
-  justify-content: center;
   align-items: center;
-  z-index: 100;
+  transform: translateX(-50%);
 }
 
-.slider_dot {
+/* Le bouton fait 26 px pour rester facile à toucher, la pastille est dessinée dedans. */
+.slider_dot,
+.slider_play {
+  width: 26px;
+  height: 26px;
+}
+
+.slider_dot::before {
+  content: '';
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  background-color: var(--color-on-primary);
-  box-shadow: 0px 0px 6px 1px rgb(0 0 0 / 58%);
-  margin: 0 5px;
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
+  background-color: #fff;
+  transition: scale 0.2s ease-in-out;
 }
 
-.slider_dot:hover {
-  width: 18px;
-  height: 18px;
-  transition: all 0.2s ease-in-out;
+.slider_dot:hover::before {
+  scale: 1.2;
 }
 
-.slider_dot.active_dot {
-  width: 22px;
-  height: 22px;
-  transition: all 0.2s ease-in-out;
+.active_dot::before,
+.active_dot:hover::before {
+  scale: 1.45;
+}
+
+.slider_play {
+  margin-left: 0.25rem;
+  font-size: 1rem;
+}
+
+.image_slider_container :focus-visible {
+  outline-offset: -4px;
 }
 
 @media only screen and (max-width: 900px) {
@@ -89,43 +111,36 @@
 
 @media only screen and (max-width: 600px) {
   .image_slider {
-    height: 16rem;
-  }
-}
-
-@media only screen and (max-width: 500px) {
-  .image_slider {
     height: 15rem;
   }
 }
 
 @media only screen and (max-width: 400px) {
   .image_slider {
-    height: 10rem;
+    height: 12rem;
+  }
+
+  .slider_arrow {
+    width: 3rem;
+    font-size: 2rem;
   }
 }
 
+/* Grand écran : une ligne de 2 projets, puis une ligne de 3. */
 @media only screen and (min-width: 1400px) {
   ul:nth-child(1) .image_slider {
     height: 20rem;
   }
 
-  ul:nth-child(2) .image_slider {
-    height: 15rem;
-  }
-
   ul:nth-child(1) .image_slider_container {
-    width: calc((1120px / 2) - 40px * 1);
-    height: 20rem;
+    width: calc(1120px / 2 - 40px);
   }
 
-  ul:nth-child(2) .image_slider_container {
-    width: calc((1120px / 3) - 40px * 2);
+  ul:nth-child(n + 2) .image_slider {
     height: 15rem;
   }
 
-  ul:nth-child(3) .image_slider_container {
-    width: calc((1120px / 4) - 40px * 1);
-    height: 15rem;
+  ul:nth-child(n + 2) .image_slider_container {
+    width: calc(1120px / 3 - 80px);
   }
 }

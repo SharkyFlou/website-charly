@@ -9,7 +9,9 @@
 
 .footer_section {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: 1rem;
   width: 100%;
   padding: 2rem 6rem;
   max-width: 1120px;
@@ -19,6 +21,9 @@
   color: lightblue;
   text-decoration: none;
   text-align: center;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
   background: linear-gradient(
       0deg,
       var(--background-tertiary-color),
@@ -29,11 +34,9 @@
     background-size 0.35s,
     color 0.35s ease-in-out;
   --bg-h: 100%;
-  z-index: 3;
 }
 
 .footer p {
-  z-index: 3;
   color: var(--color-on-secondary);
 }
 
@@ -53,21 +56,17 @@
   transition:
     opacity 0.4s ease-in-out,
     color 0.3s ease-in-out;
-  z-index: 3;
 }
 
 .footer_hidden_games:where(:hover, :focus-visible) {
   opacity: 1;
-  color: var(--cyan-color);
+  color: var(--accent-color);
 }
 
 @media only screen and (max-width: 1024px) {
   .footer_section {
     flex-direction: column;
-    padding: 0rem 2rem;
-  }
-
-  .footer_link {
-    margin-bottom: 1rem;
+    align-items: center;
+    padding: 0 0 2rem;
   }
 }

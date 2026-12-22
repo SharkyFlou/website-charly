@@ -1,23 +1,14 @@
+/* Une seule image large : le soleil à droite, la lune à gauche. On n'en montre qu'une moitié. */
 .dark-mode-toggle {
-  /*big wide picture that shows only half, either the sun at right, or when click the moon at left*/
-  background: url('/images/toggle-dark-mode.jpg') right center/cover no-repeat;
-  width: 3.5rem;
-  height: 3.5rem;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--color-on-primary);
   border-radius: 50%;
-  border: 2px solid var(--background-primary-color);
-  text-align: center;
-  font-size: 18px;
-  top: 50px;
+  background: url('/images/toggle-dark-mode.jpg') right center / cover no-repeat;
   cursor: pointer;
-  box-shadow: none !important;
-  transition: all ease-in-out 0.3s;
 }
 
-body.dark .dark-mode-toggle {
-  background: url('/images/toggle-dark-mode.jpg') left center/cover no-repeat;
-}
-
-.dark-mode-toggle.light {
-  transition: all ease-in-out 0.3s;
-  border-color: var(--color-on-primary);
+.dark-mode-toggle.dark {
+  background-position: left center;
 }

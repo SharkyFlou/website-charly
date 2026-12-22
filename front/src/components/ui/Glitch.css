@@ -1,56 +1,39 @@
-/* =Custom Styles
-------------------------------------- */
-.c-glitch,
-.c-glitch_img {
-  background-repeat: no-repeat;
-  background-position: 50% 50%;
-  background-size: cover;
-}
-
 .c-glitch {
-  margin: 0 auto;
-  overflow: hidden;
   position: relative;
+  overflow: hidden;
 }
 
 .c-glitch_img {
-  background-blend-mode: none;
-  background-color: transparent;
-  left: 0;
-  pointer-events: none;
   position: absolute;
   top: 0;
-  transform: translate3d(0, 0, 0);
-
-  .c-glitch:hover &:nth-child(n + 2) {
-    animation-duration: 2s;
-    animation-delay: 0;
-    animation-timing-function: linear;
-    animation-iteration-count: infinite;
-    animation-fill-mode: forwards;
-  }
-
-  .c-glitch:hover &:nth-child(2) {
-    animation-name: glitch-anim-1;
-  }
-
-  .c-glitch:hover &:nth-child(3) {
-    animation-name: glitch-anim-2;
-  }
-
-  .c-glitch:hover &:nth-child(4) {
-    animation-name: glitch-anim-3;
-  }
-
-  .c-glitch:hover &:nth-child(5) {
-    animation-name: glitch-anim-4;
-    background-blend-mode: overlay;
-    background-color: #af4949;
-  }
+  left: 0;
+  pointer-events: none;
 }
 
 .c-glitch_img:nth-child(n + 2) {
   opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .c-glitch:hover .c-glitch_img:nth-child(n + 2) {
+    animation: 2s linear infinite forwards;
+  }
+
+  .c-glitch:hover .c-glitch_img:nth-child(2) {
+    animation-name: glitch-anim-1;
+  }
+
+  .c-glitch:hover .c-glitch_img:nth-child(3) {
+    animation-name: glitch-anim-2;
+  }
+
+  .c-glitch:hover .c-glitch_img:nth-child(4) {
+    animation-name: glitch-anim-3;
+  }
+
+  .c-glitch:hover .c-glitch_img:nth-child(5) {
+    animation-name: glitch-anim-4;
+  }
 }
 
 @keyframes glitch-anim-1 {
