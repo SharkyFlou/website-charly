@@ -22,6 +22,8 @@ window.scrollTo = () => {};
 Element.prototype.scrollIntoView = () => {};
 
 beforeEach(async () => {
+  // Un appareil modeste désactive l'effet par défaut : les tests se fixent un appareil capable, quel que soit l'hôte.
+  Object.defineProperty(window.navigator, 'hardwareConcurrency', { value: 8, configurable: true });
   window.localStorage.clear();
   window.history.replaceState(null, '', '/');
   await i18n.changeLanguage('fr');
