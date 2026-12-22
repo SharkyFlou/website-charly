@@ -1,0 +1,1 @@
+import{d as e,s as t}from"./index-DQ5ozlAA.js";import{t as n}from"./SimplePage-BP-JT1y5.js";var r=t();function i(){let{t}=e();return r.jsx(n,{backTo:`/`,backLabel:t(`back_home`),title:t(`not_found_title`),subtitle:t(`not_found_text`)})}export{i as default};
