@@ -1,0 +1,1 @@
+var e=[{id:`rock-paper-scissors-war`,titleKey:`games_rps_war_title`,descriptionKey:`games_rps_war_desc`,url:`https://sharkyflou.github.io/RPS/`}],t=t=>e.find(e=>e.id===t);export{e as n,t};
