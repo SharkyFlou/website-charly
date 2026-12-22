@@ -40,9 +40,13 @@ body.dark .hidden-games {
   border-radius: 6px;
   color: var(--cyan-color);
   text-decoration: none;
-  background: linear-gradient(0deg, var(--cyan-color), var(--cyan-color)) no-repeat right bottom / 0 var(--bg-h);
+  background: linear-gradient(0deg, var(--cyan-color), var(--cyan-color)) no-repeat right bottom / 0
+    var(--bg-h);
   --bg-h: 100%;
-  transition: background-size 0.35s ease-in-out, color 0.35s ease-in-out, box-shadow 0.3s ease-in-out;
+  transition:
+    background-size 0.35s ease-in-out,
+    color 0.35s ease-in-out,
+    box-shadow 0.3s ease-in-out;
   cursor: pointer;
   z-index: 4;
   position: relative;
@@ -99,7 +103,9 @@ body.dark .hidden-games {
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.17);
-  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  transition:
+    transform 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
   z-index: 3;
   position: relative;
 }

@@ -28,14 +28,13 @@
   padding: 0.5rem 0.75rem;
   cursor: pointer;
 
-  border: rgba(0,0,0,0) 1px solid;
+  border: rgba(0, 0, 0, 0) 1px solid;
   transition: all 0.5s ease;
   /* take all remaining space*/
   flex: 1;
   text-align: center;
   flex-grow: 1;
   flex-basis: 0;
-
 }
 
 .tab-list-active {
@@ -65,7 +64,7 @@
   padding: 0;
 }
 
-.tab-content{
+.tab-content {
   min-width: 1120px;
   max-width: 1120px;
   display: flex;
@@ -76,12 +75,12 @@
 }
 
 @media screen and (max-width: 1300px) {
-  .tabs{
+  .tabs {
     min-width: 100%;
     max-width: 100%;
   }
 
-  .tab-content{
+  .tab-content {
     min-width: 100%;
     max-width: 100%;
   }

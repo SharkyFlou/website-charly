@@ -79,13 +79,16 @@ body.dark .rps-war__controls {
   border: 2px solid var(--cyan-color);
   border-radius: 6px;
   color: var(--cyan-color);
-  background: linear-gradient(0deg, var(--cyan-color), var(--cyan-color)) no-repeat right bottom /
-    0 100%;
+  background: linear-gradient(0deg, var(--cyan-color), var(--cyan-color)) no-repeat right bottom / 0
+    100%;
   cursor: pointer;
   font-weight: 700;
   font-family: inherit;
-  transition: background-size 0.35s ease-in-out, color 0.35s ease-in-out,
-    box-shadow 0.3s ease-in-out, opacity 0.2s ease-in-out;
+  transition:
+    background-size 0.35s ease-in-out,
+    color 0.35s ease-in-out,
+    box-shadow 0.3s ease-in-out,
+    opacity 0.2s ease-in-out;
 }
 
 .rps-war__start:where(:hover, :focus-visible):not(:disabled) {
@@ -146,7 +149,9 @@ body.dark .rps-war__hud-bar {
 
 .rps-war__hud-segment {
   height: 100%;
-  transition: flex-grow 0.4s ease-out, box-shadow 0.3s ease-in-out;
+  transition:
+    flex-grow 0.4s ease-out,
+    box-shadow 0.3s ease-in-out;
 }
 
 .rps-war__hud-segment--rock {
@@ -203,11 +208,15 @@ body.dark .rps-war__arena {
 @keyframes rps-war-fast-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 2px var(--cyan-color), 0 0 25px rgba(0, 177, 255, 0.5),
+    box-shadow:
+      0 0 0 2px var(--cyan-color),
+      0 0 25px rgba(0, 177, 255, 0.5),
       0 6px 20px rgba(0, 0, 0, 0.25);
   }
   50% {
-    box-shadow: 0 0 0 2px var(--cyan-color), 0 0 45px rgba(0, 177, 255, 0.85),
+    box-shadow:
+      0 0 0 2px var(--cyan-color),
+      0 0 45px rgba(0, 177, 255, 0.85),
       0 6px 20px rgba(0, 0, 0, 0.25);
   }
 }

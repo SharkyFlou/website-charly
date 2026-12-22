@@ -5,9 +5,7 @@ import ProjectsPagination from './ProjectsPagination';
 describe('ProjectsPagination', () => {
   it('appelle onChange avec le numéro de la page cliquée, compté à partir de 0', () => {
     const onChange = vi.fn();
-    const { getByText } = render(
-      <ProjectsPagination page={0} pageCount={3} onChange={onChange} />
-    );
+    const { getByText } = render(<ProjectsPagination page={0} pageCount={3} onChange={onChange} />);
 
     fireEvent.click(getByText('3'));
 
@@ -15,9 +13,7 @@ describe('ProjectsPagination', () => {
   });
 
   it('marque la page courante', () => {
-    const { getByText } = render(
-      <ProjectsPagination page={1} pageCount={3} onChange={() => {}} />
-    );
+    const { getByText } = render(<ProjectsPagination page={1} pageCount={3} onChange={() => {}} />);
 
     expect(getByText('2')).toHaveAttribute('aria-current', 'page');
   });

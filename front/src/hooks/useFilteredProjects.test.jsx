@@ -18,9 +18,7 @@ describe('useFilteredProjects', () => {
   });
 
   it('caps the result to top 5 for BEST and RECENT filters', () => {
-    const { result: best } = renderHook(() =>
-      useFilteredProjects(PROJECT_FILTERS.BEST, identityT)
-    );
+    const { result: best } = renderHook(() => useFilteredProjects(PROJECT_FILTERS.BEST, identityT));
     const { result: recent } = renderHook(() =>
       useFilteredProjects(PROJECT_FILTERS.RECENT, identityT)
     );

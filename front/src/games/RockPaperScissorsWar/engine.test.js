@@ -1,11 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import {
-  createWorld,
-  step,
-  countByType,
-  getWinner,
-  DEFAULT_CONFIG,
-} from './engine';
+import { createWorld, step, countByType, getWinner, DEFAULT_CONFIG } from './engine';
 
 const baseConfig = {
   ...DEFAULT_CONFIG,
@@ -110,21 +104,12 @@ describe('collisions', () => {
 
 describe('getWinner', () => {
   it('returns null while multiple types remain', () => {
-    expect(
-      getWinner([
-        { type: 'rock' },
-        { type: 'paper' },
-      ])
-    ).toBeNull();
+    expect(getWinner([{ type: 'rock' }, { type: 'paper' }])).toBeNull();
   });
 
   it('returns the surviving type when only one remains', () => {
-    expect(
-      getWinner([
-        { type: 'scissors' },
-        { type: 'scissors' },
-        { type: 'scissors' },
-      ])
-    ).toBe('scissors');
+    expect(getWinner([{ type: 'scissors' }, { type: 'scissors' }, { type: 'scissors' }])).toBe(
+      'scissors'
+    );
   });
 });

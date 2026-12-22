@@ -15,15 +15,15 @@ function Rain() {
 
   return (
     <>
-      <div className="rain-container">
+      <div className='rain-container'>
         {isActive && particles.map((p) => <RainParticle key={p.id} particle={p} />)}
       </div>
       <button
         className={isActive ? 'rain-button active' : 'rain-button'}
         onClick={toggle}
-        aria-label="toggle seasonal rain"
+        aria-label='toggle seasonal rain'
       >
-        <img src={TOGGLE_ICON_BY_TYPE[activeType]} alt="" />
+        <img src={TOGGLE_ICON_BY_TYPE[activeType]} alt='' />
       </button>
     </>
   );

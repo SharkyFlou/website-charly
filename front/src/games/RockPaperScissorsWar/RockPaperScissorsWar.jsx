@@ -16,11 +16,8 @@ function RockPaperScissorsWar() {
   const { stats, start } = useRpsWar(canvasRef, { shakeEnabled });
 
   const displayCounts =
-    stats.status === 'idle'
-      ? { rock: count, paper: count, scissors: count }
-      : stats.counts;
-  const total =
-    displayCounts.rock + displayCounts.paper + displayCounts.scissors;
+    stats.status === 'idle' ? { rock: count, paper: count, scissors: count } : stats.counts;
+  const total = displayCounts.rock + displayCounts.paper + displayCounts.scissors;
   const activeTypes = TYPE_LIST.filter((type) => displayCounts[type] > 0).length;
   const isFast = stats.status === 'running' && activeTypes === 2;
   const buttonLabel =
@@ -110,9 +107,7 @@ function RockPaperScissorsWar() {
             <p className='rps-war__winner-emoji' aria-hidden='true'>
               {EMOJI[stats.winner]}
             </p>
-            <p className='rps-war__winner-text'>
-              {t(`games_rps_war_winner_${stats.winner}`)}
-            </p>
+            <p className='rps-war__winner-text'>{t(`games_rps_war_winner_${stats.winner}`)}</p>
           </div>
         )}
       </div>

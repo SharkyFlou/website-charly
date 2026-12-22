@@ -9,7 +9,11 @@ export const CAREER_ENTRIES = [
     isOld: false,
     parts: [
       { type: 'text', key: 'career_eid_pt1' },
-      { type: 'link', key: 'career_eid_pt2', href: 'https://www.cnam-grandest.fr/formations/ing3400a/' },
+      {
+        type: 'link',
+        key: 'career_eid_pt2',
+        href: 'https://www.cnam-grandest.fr/formations/ing3400a/',
+      },
       { type: 'text', key: 'career_eid_pt3' },
       { type: 'link', key: 'career_eid_pt4', href: 'https://www.e-i.com/fr/index.html' },
       { type: 'text', key: 'career_eid_pt5' },
@@ -25,7 +29,11 @@ export const CAREER_ENTRIES = [
     isOld: false,
     parts: [
       { type: 'text', key: 'career_cnam_pt1' },
-      { type: 'link', key: 'career_cnam_pt2', href: 'https://www.cnam-grandest.fr/formations/ing3400a/' },
+      {
+        type: 'link',
+        key: 'career_cnam_pt2',
+        href: 'https://www.cnam-grandest.fr/formations/ing3400a/',
+      },
       { type: 'text', key: 'career_cnam_pt3' },
     ],
   },
@@ -129,7 +137,11 @@ export const CAREER_ENTRIES = [
     isOld: true,
     parts: [
       { type: 'text', key: 'career_schwilgue_pt1' },
-      { type: 'link', key: 'career_schwilgue_pt2', href: 'https://lyc-schwilgue-selestat.site.ac-strasbourg.fr' },
+      {
+        type: 'link',
+        key: 'career_schwilgue_pt2',
+        href: 'https://lyc-schwilgue-selestat.site.ac-strasbourg.fr',
+      },
       { type: 'text', key: 'career_schwilgue_pt3' },
     ],
   },
