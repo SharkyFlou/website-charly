@@ -1,0 +1,88 @@
+.simple-page {
+  min-height: 100vh;
+  padding: 3rem 2rem 4rem;
+  background-color: var(--background-secondary-color);
+  color: var(--color-on-secondary);
+}
+
+body.dark .simple-page {
+  background-color: #131313;
+}
+
+.simple-page__topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1120px;
+  margin: 0 auto 2.5rem;
+}
+
+.simple-page__content {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.simple-page__title {
+  margin-bottom: 0.75rem;
+  font-size: 2.5rem;
+  text-align: center;
+}
+
+.simple-page__subtitle {
+  margin-bottom: 3rem;
+  font-size: 1.1rem;
+  text-align: center;
+  opacity: 0.85;
+}
+
+/* Même effet de fond glissant que .link_about et .footer_link. */
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1.2rem;
+  border: 2px solid var(--accent-color);
+  border-radius: 6px;
+  background: linear-gradient(0deg, var(--accent-color), var(--accent-color)) no-repeat right
+    bottom / 0 100%;
+  color: var(--accent-color);
+  text-decoration: none;
+  transition:
+    background-size 0.35s ease-in-out,
+    color 0.35s ease-in-out;
+}
+
+.back-button:where(:hover, :focus-visible) {
+  background-position-x: left;
+  background-size: 100% 100%;
+  color: #242424;
+}
+
+.back-button svg {
+  transition: transform 0.3s ease-in-out;
+}
+
+.back-button:where(:hover, :focus-visible) svg {
+  transform: translateX(-4px);
+}
+
+@media only screen and (max-width: 600px) {
+  .simple-page {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  .simple-page__topbar {
+    margin-bottom: 1.5rem;
+  }
+
+  .simple-page__title {
+    font-size: 1.85rem;
+  }
+
+  .simple-page__subtitle {
+    margin-bottom: 2rem;
+    font-size: 1rem;
+  }
+}
