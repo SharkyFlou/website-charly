@@ -2,51 +2,30 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="/favicon.ico" />
-    <script src="https://kit.fontawesome.com/ddba538721.js" crossorigin="anonymous"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <title>Portfolio de développeur | Charly FLU</title>
     <meta
       name="description"
-      content="Portfolio presenting Charly FLU's work, career, skills, and contact informations"
+      content="Portfolio de Charly FLU, développeur : projets, parcours et compétences."
     />
-    <link
-      href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@700&display=swap"
-      rel="stylesheet"
-    />
+    <meta name="theme-color" content="#242424" />
+    <link rel="canonical" href="https://charlyflu.fr/" />
+    <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/logo192.png" />
     <link rel="manifest" href="/manifest.json" />
-    <title>Charly FLU portfolio</title>
-    <script type="text/javascript">
-      // SPA fallback decoder for GitHub Pages — works with public/404.html.
-      // Converts /?/some/path back into /some/path before React Router boots.
-      (function (l) {
-        if (l.search[1] === '/') {
-          var decoded = l.search
-            .slice(1)
-            .split('&')
-            .map(function (s) {
-              return s.replace(/~and~/g, '&');
-            })
-            .join('?');
-          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
-        }
-      })(window.location);
-    </script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5KLJL689VT"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
 
-      gtag('config', 'G-5KLJL689VT');
-    </script>
+    <!-- Aperçu affiché quand le lien est partagé -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://charlyflu.fr/" />
+    <meta property="og:title" content="Charly FLU, développeur" />
+    <meta property="og:description" content="Projets, parcours et compétences." />
+    <meta property="og:image" content="https://charlyflu.fr/images/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>Ce site a besoin de JavaScript pour s'afficher.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
